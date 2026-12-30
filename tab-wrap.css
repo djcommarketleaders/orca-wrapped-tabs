@@ -1,0 +1,98 @@
+/* Orca: wrap workspace tabs onto rows instead of scrolling sideways. */
+[data-tab-strip-scroller] {
+  flex-wrap: wrap !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-width: none;
+  row-gap: 4px !important;
+  padding-block: 4px !important;
+  align-content: flex-start !important;
+}
+[data-tab-strip-scroller] > [data-tab-strip-slot] {
+  flex: 0 0 auto !important;
+  min-width: 120px !important;
+  height: 26px !important;
+}
+/* Separator lines between tabs look broken once tabs wrap. */
+[data-tab-strip-scroller] > [data-tab-strip-slot]::after { display: none !important; }
+/* Containers between the strip and the pane header: let them grow. */
+:has(> [data-tab-strip-scroller]),
+:has(> * > [data-tab-strip-scroller]),
+:has(> * > * > [data-tab-strip-scroller]),
+:has(> * > * > * > [data-tab-strip-scroller]) {
+  height: auto !important;
+  overflow: visible !important;
+}
+/* Keep + / ... buttons on the top row instead of centred in a tall bar. */
+:has(> [data-tab-strip-scroller]) { align-self: flex-start !important; }
+:has(> * > * > * > [data-tab-strip-scroller]) { align-self: stretch !important; }
+button[aria-label="New tab"]:not([data-tab-strip-slot] *),
+[class*="group/strip-actions"] {
+  align-self: flex-start !important;
+  margin-top: 4px !important;
+  margin-bottom: auto !important;
+}
+/* Orca's sideways-scroll arrows and scroll bar are pointless once tabs wrap. */
+button[aria-label="Scroll tabs left"], button[aria-label="Scroll tabs right"],
+:has(> [data-tab-strip-scroller]) > div.absolute { display: none !important; }
+/* Right-sidebar toggle: line up with the first tab row. */
+div:is(.absolute, .fixed):has(> button[aria-label="Toggle right sidebar"]) { height: 36px !important; padding-top: 0 !important; z-index: 17 !important; }
+/* Each pane's header covers the shared content card, which starts at the shortest header. */
+:is([data-split-group], [data-single-group-frame]) > .border-b { position: relative; z-index: 16; background-color: var(--shell-frame, var(--worktree-sidebar)) !important; }
+/* Top bar: a 36px band (drags the window) above the tabs. The script marks the panes that get it
+   with data-otw-band (currently every pane). */
+:is([data-split-group], [data-single-group-frame])[data-otw-band] > [data-shell-top-strip] > :not(.shrink-0) { padding-top: 36px !important; }
+:is([data-split-group], [data-single-group-frame]):not([data-otw-band]) > [data-shell-top-strip] > :not(.shrink-0) { padding-top: 0 !important; }
+:has(> * > * > * > * > [data-tab-strip-scroller]) {
+  -webkit-app-region: drag !important;
+  app-region: drag !important;
+}
+/* Logo / back / forward block: line up with the first tab row. */
+.titlebar-left { height: 36px !important; min-height: 36px !important; padding-top: 0 !important; z-index: 17 !important; border-right: none !important; }
+/* Empty spacers that reserved room beside the tabs for the logo block and window buttons. */
+:is([data-split-group], [data-single-group-frame]) > .border-b > * > .shrink-0:empty { display: none !important; }
+/* Left-most pane: keep Orca's spacer under the logo block so the pane's drag area never covers its buttons
+   (Windows: a drag area later in the page beats the buttons). The tab rows slide back left (margin set by the script). */
+:is([data-split-group], [data-single-group-frame]) > .border-b > .shrink-0:empty:first-child { align-self: flex-start !important; height: 36px !important; }
+:is([data-split-group], [data-single-group-frame]) > .border-b > :not(.shrink-0) { overflow: visible !important; }
+/* Keep the pane divider out of the top bar. */
+.tab-group-split-resize-handle.is-vertical { clip-path: inset(36px 0 0 0) !important; }
+.window-controls { height: 36px !important; }
+[data-tab-strip-scroller]::-webkit-scrollbar { display: none; }
+/* Antigravity / VS Code rule: the last tab of each full row grows to fill the gap; the final row stays natural. */
+[data-tab-strip-scroller] > [data-tab-strip-slot][data-otw-last-in-row] { flex-grow: 1 !important; max-width: none !important; }
+[data-tab-strip-scroller] > [data-tab-strip-slot][data-otw-last-in-row] > * { max-width: none !important; width: 100% !important; }
+/* Left icon rail: start right under the top bar, not under the lowest tab row. */
+:has(> * > nav[aria-label="App navigation"]) > .shrink-0:empty:first-child { height: 36px !important; }
+/* Narrow pane, or too many rows: back to Orca's single scrolling row. */
+:is([data-split-group], [data-single-group-frame])[data-otw-nowrap] [data-tab-strip-scroller] {
+  flex-wrap: nowrap !important;
+  max-height: none !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+:is([data-split-group], [data-single-group-frame])[data-otw-nowrap] [data-tab-strip-scroller] > [data-tab-strip-slot] { flex: 1 1 auto !important; min-width: 88px !important; }
+:is([data-split-group], [data-single-group-frame])[data-otw-nowrap] [data-tab-strip-scroller] > [data-tab-strip-slot]::after { display: block !important; }
+:is([data-split-group], [data-single-group-frame])[data-otw-nowrap] button[aria-label="Scroll tabs left"],
+:is([data-split-group], [data-single-group-frame])[data-otw-nowrap] button[aria-label="Scroll tabs right"] { display: inline-flex !important; }
+:is([data-split-group], [data-single-group-frame])[data-otw-nowrap] :has(> [data-tab-strip-scroller]) > div.absolute { display: block !important; }
+/* Orca copies the tallest tab bar's height onto the whole window (sidebar, right sidebar, icon rail).
+   Outside the panes the top bar is 36px; each pane sets its own height on itself. */
+.native-shell { --app-header-height: 36px !important; }
+/* Orca's "active tab dock" pins the active tab to the edge while the row scrolls. Here it scrolls with the rest. */
+.terminal-tab-strip > [data-active-tab-dock] { position: relative !important; inset-inline: auto !important; }
+.terminal-tab-strip > [data-active-tab-dock]::before { display: none !important; }
+/* Bars with a pinned Home tab (bot view). Top-anchor the row so the bar's height can't move it. */
+[data-shell-top-strip] > :not(.shrink-0) > [class*="group/tab-strip-row"]:has([data-pinned-home-slot]) { align-self: flex-start !important; }
+[data-shell-top-strip] > :not(.shrink-0) > [class*="group/tab-strip-row"]:has([data-pinned-home-slot]),
+[data-shell-top-strip] > :not(.shrink-0) > [class*="group/tab-strip-row"]:has([data-pinned-home-slot]) > *,
+[data-shell-top-strip] > :not(.shrink-0) > [class*="group/tab-strip-row"]:has([data-pinned-home-slot]) > * > * { height: auto !important; overflow: visible !important; }
+[data-shell-top-strip] [data-pinned-home-slot] { margin-top: 4px !important; }
+/* Tabs must opt out of the top bar's drag area themselves, or Windows drags the window instead of clicking the tab.
+   Orca 1.4.318 does not set it on the tabs (seen in December 2026). */
+[data-shell-top-strip] :is([data-tab-strip-slot], [data-pinned-home-slot], [data-tab-id], button) {
+  -webkit-app-region: no-drag !important;
+  app-region: no-drag !important;
+}

@@ -1,0 +1,2 @@
+// Each pane: width, wrap or single row, header height, hidden rows (must be 0).
+(() => [...document.querySelectorAll('[data-split-group], [data-single-group-frame]')].map(g => { const s = g.querySelector('[data-tab-strip-scroller]'); return { w: g.clientWidth, nowrap: g.hasAttribute('data-otw-nowrap'), h: g.style.getPropertyValue('--app-header-height'), tabs: s?.children.length, stripH: s?.offsetHeight, hiddenRows: s ? s.scrollHeight - s.clientHeight : null }; }))()
