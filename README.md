@@ -4,6 +4,16 @@ An unofficial add-on for [Orca](https://github.com/stablyai/orca) on Windows. It
 
 This is a stopgap until Orca has its own setting. The request for that is [stablyai/orca#33866](https://github.com/stablyai/orca/issues/33866).
 
+**Before**
+
+![Orca's single row of tabs, with titles cut short and some tabs out of view](images/before.png)
+
+**After**
+
+![The same 12 tabs wrapped onto three rows, with every title readable](images/after.png)
+
+These are mock-ups: Orca's own styling with made-up tabs.
+
 ## What it does
 
 - Tabs keep their natural width, so titles stay readable.
@@ -25,23 +35,19 @@ This is a stopgap until Orca has its own setting. The request for that is [stabl
 You need Orca and [Node.js](https://nodejs.org) 22 or later.
 
 1. Download or clone this folder.
-2. Run this inside it:
+2. Run this once inside it, to put an **Orca (wrapped tabs)** shortcut on your desktop:
 
    ```powershell
-   powershell -ExecutionPolicy Bypass -File .\start-orca-wrapped.ps1
+   powershell -ExecutionPolicy Bypass -File .\create-shortcut.ps1
    ```
 
-3. Leave that window open. It re-applies the layout every 4 seconds and stops by itself after Orca closes.
+3. From then on, open Orca from that shortcut instead of the normal one. It starts Orca, applies the layout with no extra window showing, and stops by itself after Orca closes.
 
-To start it with no window showing, make a shortcut with this target, using your own path:
-
-```
-powershell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\path\to\start-orca-wrapped.ps1"
-```
+If you move the folder, run step 2 again. To start it without a shortcut, run `start-orca-wrapped.ps1` and leave its window open.
 
 If Orca is installed somewhere unusual, set `ORCA_EXE` to the full path of `Orca.exe`.
 
-After Orca updates itself, it restarts without the layout. Run the script again.
+After Orca updates itself, it restarts without the layout. Open the shortcut again.
 
 **To undo it:** quit Orca and open it the normal way. Nothing in Orca's own files is changed.
 
@@ -58,6 +64,7 @@ Add a screenshot and say what looks wrong. It worked well for us on two updates 
 | File | What it does |
 |---|---|
 | `start-orca-wrapped.ps1` | Starts Orca with the debug port and keeps the layout applied |
+| `create-shortcut.ps1` | Puts the shortcut on your desktop |
 | `inject.mjs` | Puts the layout into every Orca window |
 | `inject-template.js` | Works out the rows and sizes each pane's header |
 | `tab-wrap.css` | The styling |
