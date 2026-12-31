@@ -49,6 +49,16 @@ div:is(.absolute, .fixed):has(> button[aria-label="Toggle right sidebar"]) { hei
   -webkit-app-region: drag !important;
   app-region: drag !important;
 }
+/* Line under the empty top bar, so the bar doesn't blend into the tabs. Same colour as the pane header's bottom line,
+   named directly because Orca makes that one see-through when the sidebar is closed. */
+:is([data-split-group], [data-single-group-frame])[data-otw-band] > .border-b::after {
+  content: '' !important;
+  position: absolute;
+  inset: 35px 0 auto 0;
+  height: 0;
+  border-bottom: 1px solid var(--sidebar-border, var(--border));
+  pointer-events: none;
+}
 /* Logo / back / forward block: line up with the first tab row. */
 .titlebar-left { height: 36px !important; min-height: 36px !important; padding-top: 0 !important; z-index: 17 !important; border-right: none !important; }
 /* Empty spacers that reserved room beside the tabs for the logo block and window buttons. */
