@@ -2,7 +2,7 @@
 // Height = bottom of the (max-height capped, top-anchored) strip, so it can't feed on itself.
 // Fail-safe: more than 40 changes in 2 seconds switches the whole thing off.
 (() => {
-  const VERSION = 27, NARROW = 340, MAX_ROWS = 5, GAP = 6, TAB_MIN = 120, TAB_MAX = 220;
+  const VERSION = 28, NARROW = 340, MAX_ROWS = 5, GAP = 6, TAB_MIN = 120, TAB_MAX = 220;
   const CSS = __CSS__;
   if (window.__orcaTabWrap?.tripped) return 'tripped';
   let s = document.getElementById('orca-tab-wrap');
@@ -33,7 +33,7 @@
     const row = hdr?.querySelector(':scope > :not(.shrink-0) > *');
     const band = hdr?.querySelector(':scope > :not(.shrink-0)');
     // Same on the right: the pane's drag band stops short of the right-sidebar toggle; the tab rows reach back under it.
-    const tog = document.querySelector('button[aria-label="Toggle right sidebar"]')?.parentElement;
+    const tog = document.querySelector('.right-sidebar-header-no-drag:is(.absolute, .fixed):has(> button.sidebar-toggle)') || document.querySelector('button[aria-label="Toggle right sidebar"]')?.parentElement;
     let cut = 0;
     if (band && tog) { const t = tog.getBoundingClientRect(), b = hdr.getBoundingClientRect(); if (t.width && t.left < b.right && t.right > b.left) cut = Math.ceil(b.right - t.left); }
     if (band) setPx(band, 'margin-right', cut);

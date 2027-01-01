@@ -38,7 +38,9 @@ button[aria-label="New tab"]:not([data-tab-strip-slot] *),
 button[aria-label="Scroll tabs left"], button[aria-label="Scroll tabs right"],
 :has(> [data-tab-strip-scroller]) > div.absolute { display: none !important; }
 /* Right-sidebar toggle: line up with the first tab row. */
-div:is(.absolute, .fixed):has(> button[aria-label="Toggle right sidebar"]) { height: 36px !important; padding-top: 0 !important; z-index: 17 !important; }
+/* Found by class, not by name: on a bot page the button is renamed "Show panel · 1 needs you" when the bot is waiting. */
+div:is(.absolute, .fixed):has(> button[aria-label="Toggle right sidebar"]),
+.right-sidebar-header-no-drag:is(.absolute, .fixed):has(> button.sidebar-toggle) { height: 36px !important; padding-top: 0 !important; z-index: 17 !important; }
 /* Each pane's header covers the shared content card, which starts at the shortest header. */
 :is([data-split-group], [data-single-group-frame]) > .border-b { position: relative; z-index: 16; background-color: var(--shell-frame, var(--worktree-sidebar)) !important; }
 /* Top bar: a 36px band (drags the window) above the tabs. The script marks the panes that get it
